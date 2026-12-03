@@ -188,6 +188,7 @@
 .yt-card:first-child .yt-meta{padding:1.4rem 1.5rem 1.6rem}
 .yt-card:first-child .yt-meta h4{font-size:clamp(1.25rem,2vw,1.6rem)}
 .yt-desc{color:var(--bone-dim);font-size:.98rem;line-height:1.55;margin-top:.35rem;max-width:62ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:881px){.yt-card:first-child .yt-desc{flex:1 1 0;min-height:0;max-width:none}}
 .yt-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:2rem}
 .nl-strip{margin-top:3.5rem;border:1px solid var(--brass-dim);border-radius:4px;padding:clamp(1.6rem,4vw,2.4rem);background:linear-gradient(160deg,var(--ink-2),var(--ink));display:grid;grid-template-columns:1.5fr auto;gap:2rem;align-items:center}
 .nl-strip h3{font-size:clamp(1.4rem,2.2vw,1.8rem);margin-bottom:.7rem}
@@ -564,7 +565,19 @@ function render(data){
     var m=el('div','yt-meta'); var dl=fmt(v.published); if(i===0){dl='Latest video · '+dl;} m.appendChild(el('span','yt-date',dl)); m.appendChild(el('h4',null,v.title)); if(i===0 && v.desc){m.appendChild(el('p','yt-desc',v.desc));} a.appendChild(m);
     grid.appendChild(a);
   });
+  fitDesc();
 }
+// La descrizione del video grande riempie lo spazio fino al fondo della card
+var wide=window.matchMedia('(min-width:881px)');
+function fitDesc(){
+  var d=grid.querySelector('.yt-card:first-child .yt-desc'); if(!d) return;
+  d.style.webkitLineClamp=''; d.style.maxHeight='';
+  if(!wide.matches) return;
+  var lh=parseFloat(getComputedStyle(d).lineHeight)||24, n=Math.max(2,Math.floor((d.clientHeight+2)/lh));
+  d.style.webkitLineClamp=n; d.style.maxHeight=(n*lh)+'px';
+}
+window.addEventListener('resize',fitDesc);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitDesc);
 fetch('https://raw.githubusercontent.com/marzottogianmarco/homepage/main/videos.json',{cache:'no-cache'})
   .then(function(r){if(!r.ok) throw 0; return r.json();})
   .catch(function(){return fetch('videos.json').then(function(r){return r.json();});})

@@ -2,7 +2,7 @@ name: Update YouTube feed
 
 on:
   schedule:
-    - cron: '23 */3 * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
           URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CH
           NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 
-          def short_desc(txt, limit=230):
+          def short_desc(txt, limit=900):
               lines = []
               for line in (txt or "").splitlines():
                   s = line.strip()
