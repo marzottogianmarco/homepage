@@ -2,7 +2,7 @@ name: Update YouTube feed
 
 on:
   schedule:
-    - cron: '8,23,38,53 * * * *'
+    - cron: '41 * * * *'
   workflow_dispatch:
 
 permissions:
