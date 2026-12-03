@@ -2,7 +2,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Trader and investor since 2019. Macro analysis, stock picking, 1:1 advisory, community and the Horaizon platform. Method, not promises.">
+<meta name="description" content="Trader and investor since 2019. Macro analysis, equity research, 1:1 coaching, community, a book and the Horaizon platform. Method, not promises.">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
 <link href="./Gianmarco Marzotto — Analisi, metodo e formazione sui mercati_files/css2" rel="stylesheet">
@@ -150,6 +150,49 @@
     .chan,.quotes{grid-template-columns:1fr}
   }
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.rev{opacity:1;transform:none}}
+
+/* BOOK */
+.book{background:var(--ink-2)}
+.book-covers{display:flex;gap:1.4rem;justify-content:center;align-items:flex-start;padding:1rem 0}
+.book-covers .cover{flex:0 1 44%;display:block;transition:transform .35s}
+.book-covers .cover:nth-child(2){margin-top:2.6rem}
+.book-covers .cover:hover{transform:translateY(-6px)}
+.book-covers img{width:100%;display:block;border-radius:3px;box-shadow:0 30px 60px -25px rgba(0,0,0,.85),0 0 0 1px var(--hair)}
+.book-covers span{display:block;margin-top:.9rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+.book-note{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--taupe);letter-spacing:.04em;margin-top:1.2rem}
+/* COMMUNITIES */
+.comm-split{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem}
+.comm{display:flex;flex-direction:column;gap:.7rem;border:1px solid var(--hair);border-radius:4px;background:var(--ink);padding:2rem 1.8rem;transition:border-color .3s,transform .3s}
+.comm:hover{border-color:var(--brass);transform:translateY(-3px)}
+.comm.feat{border-color:var(--brass-dim);background:linear-gradient(160deg,var(--ink-3),var(--ink))}
+.comm .flag{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.comm h4{font-family:'Fraunces',serif;font-weight:420;color:var(--bone);font-size:1.6rem;line-height:1.1}
+.comm p{color:var(--taupe);font-size:.95rem;line-height:1.55;flex:1}
+.comm .go{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bone);margin-top:.6rem;transition:color .2s}
+.comm:hover .go{color:var(--brass)}
+/* YOUTUBE */
+.yt-lang{color:var(--taupe);font-size:.9em}
+.yt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+.yt-card{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:4px;background:var(--ink-2);overflow:hidden;transition:border-color .3s,transform .3s}
+.yt-card:hover{border-color:var(--brass-dim);transform:translateY(-3px)}
+.yt-card:first-child{grid-column:span 2;grid-row:span 2;border-color:var(--brass-dim)}
+.yt-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.yt-card:hover .yt-thumb img{transform:scale(1.04)}
+.yt-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(18,16,14,.78);border:1px solid var(--brass);opacity:0;transition:opacity .3s}
+.yt-play::after{content:'';position:absolute;left:22px;top:18px;border-left:15px solid var(--brass);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.yt-card:hover .yt-play,.yt-card:first-child .yt-play{opacity:1}
+.yt-meta{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.yt-date{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.yt-meta h4{font-family:'Fraunces',serif;font-weight:420;color:var(--bone);font-size:1rem;line-height:1.3}
+.yt-card:first-child .yt-meta{padding:1.4rem 1.5rem 1.6rem}
+.yt-card:first-child .yt-meta h4{font-size:clamp(1.25rem,2vw,1.6rem)}
+.yt-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:2rem}
+.nl-strip{margin-top:3.5rem;border:1px solid var(--brass-dim);border-radius:4px;padding:clamp(1.6rem,4vw,2.4rem);background:linear-gradient(160deg,var(--ink-2),var(--ink));display:grid;grid-template-columns:1.5fr auto;gap:2rem;align-items:center}
+.nl-strip h3{font-size:clamp(1.4rem,2.2vw,1.8rem);margin-bottom:.7rem}
+.nl-strip p{color:var(--bone-dim);font-size:1rem;max-width:60ch}
+@media(max-width:880px){.yt-grid{grid-template-columns:1fr 1fr}.yt-card:first-child{grid-row:auto}.nl-strip,.comm-split{grid-template-columns:1fr}.book-covers .cover:nth-child(2){margin-top:0}}
+@media(max-width:560px){.yt-grid{grid-template-columns:1fr}.yt-card:first-child{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -159,10 +202,11 @@
     <div class="mark">GIANMARCO <span>MARZOTTO</span></div>
     <nav class="top">
       <a href="#chi-sono">About</a>
+<a href="#book">Book</a>
       <a href="#coaching">1:1 Coaching</a>
-      <a href="#multiverso">Trading Multiverse</a>
+      <a href="#multiverso">Community</a>
       <a href="#horaizon">Horaizon</a>
-      <a href="#analisi">Weekly Analysis</a>
+      <a href="#youtube">YouTube</a>
     
     </nav>
     <a href="https://marzottogianmarco.github.io/coaching/" class="bar-cta">Apply</a>
@@ -186,7 +230,7 @@
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"></path>
           </svg>
         </a>
-        <a href="#analisi" class="btn ghost">Read the Newsletter </a>
+        <a href="#book" class="btn ghost">Read my book</a>
       </div>
     </div>
 
@@ -223,17 +267,48 @@ of turning research, data and analysis into a practical tool for investors.</p>
         <div class="fact"><span class="k">Markets traded</span><span class="v">Forex · Indices · Equities</span></div>
         <div class="fact"><span class="k">Specialties</span><span class="v">Stock picking · Options</span></div>
         <div class="fact"><span class="k">In development</span><span class="v">Horaizon</span></div>
+<div class="fact"><span class="k">Author</span><span class="v">Trading Online: From 0 to Pro</span></div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ============ BOOK ============ -->
+<section class="blk book" id="book">
+<div class="wrap">
+<div class="sec-label rev"><span class="num">02</span><span class="eyebrow" style="margin:0">The book</span></div>
+<div class="svc">
+<div class="svc-media rev">
+<div class="book-covers">
+<a class="cover" href="https://www.amazon.it/dp/B0H6QTYNCP" target="_blank" rel="noopener"><img src="https://m.media-amazon.com/images/I/71g1DegSewL._SY600_.jpg" alt="Trading Online: Da 0 a Pro, Italian edition" loading="lazy"><span>Italian edition</span></a>
+<a class="cover" href="https://www.amazon.com/dp/B0HTKGSD1V" target="_blank" rel="noopener"><img src="https://m.media-amazon.com/images/I/71xcVuf9IQL._SY600_.jpg" alt="Trading Online: From 0 to Pro, English edition" loading="lazy"><span>English edition</span></a>
+</div>
+</div>
+<div class="svc-body">
+<h3 class="rev">Trading Online: From 0 to Pro</h3>
+<p class="rev">My complete guide to the markets in a single book: 13 books in 1, from the basics to a structured method. Written for beginners and intermediate traders, and available in Italian and English.</p>
+<ul class="svc-list rev">
+<li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5" stroke="currentColor" stroke-width="1.7"></path></svg>Technical analysis and price action</li>
+<li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5" stroke="currentColor" stroke-width="1.7"></path></svg>Trader psychology, risk and money management</li>
+<li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5" stroke="currentColor" stroke-width="1.7"></path></svg>Forex, indices, gold, stocks, ETFs and crypto</li>
+</ul>
+<div class="hero-ctas rev">
+<a href="https://www.amazon.it/dp/B0H6QTYNCP" class="btn" target="_blank" rel="noopener">Italian edition <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+<a href="https://www.amazon.com/dp/B0HTKGSD1V" class="btn ghost" target="_blank" rel="noopener">English edition</a>
+</div>
+<p class="book-note rev">Available on Amazon.</p>
+</div>
+</div>
+</div>
+</section>
+
 
 <svg class="div-wave wrap" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 C100,4 200,4 300,20 C400,36 500,36 600,20 C700,4 800,4 900,20 C1000,36 1100,36 1200,20" fill="none" stroke="currentColor" stroke-width="1"></path></svg>
 
 <!-- ============ COACHING 1:1 ============ -->
 <section class="blk" id="coaching">
   <div class="wrap">
-    <div class="sec-label rev"><span class="num">02</span><span class="eyebrow" style="margin:0">Flagship service</span></div>
+    <div class="sec-label rev"><span class="num">03</span><span class="eyebrow" style="margin:0">Flagship service</span></div>
     <div class="svc">
       <div class="svc-body">
         <h3 class="rev">1:1 Coaching</h3>
@@ -268,8 +343,8 @@ of turning research, data and analysis into a practical tool for investors.</p>
 <!-- ============ Trading Multiverse (SERVER — separate services) ============ -->
 <section class="blk multiverso" id="multiverso">
   <div class="wrap">
-    <div class="sec-label rev"><span class="num">03</span><span class="eyebrow" style="margin:0">The community</span></div>
-    <h2 class="rev">Trading Multiverse: the server where I follow the markets every day.</h2>
+    <div class="sec-label rev"><span class="num">04</span><span class="eyebrow" style="margin:0">The community</span></div>
+    <h2 class="rev">The community: where I follow the markets every day.</h2>
     <p class="lead-p rev" style="max-width:60ch">Not a signals group, but a working environment. Inside you'll find separate areas, each with a clear purpose: from daily market analysis to macro research, from education to direct discussion.</p>
     <div class="chan">
       <div class="c rev">
@@ -303,20 +378,17 @@ of turning research, data and analysis into a practical tool for investors.</p>
         <p>Analysis of listed companies, startups and emerging themes: the most exploratory part of our research, for those who want to dig deeper.</p>
       </div>
     </div>
-    <div class="mv-cta rev">
-      <!-- PAYMENT: insert the link to the Multiverse checkout here -->
-      <a href="https://marzottogianmarco.github.io/multiverse/" class="btn">Join the Multiverse
-        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"></path></svg>
-      </a>
-      <span class="mv-note">Explore the programs on offer.</span>
-    </div>
+    <div class="comm-split">
+<a class="comm rev" href="https://marzottogianmarco.github.io/multiverse/"><span class="flag">Italian · Open now</span><h4>Trading Multiverse</h4><p>The Italian community: Essential, Pro and VIP plans, with my team of coaches alongside me.</p><span class="go">Explore the plans &rarr;</span></a>
+<a class="comm feat rev" href="https://marzottogianmarco.github.io/english-community/"><span class="flag">English · Early 2027</span><h4>English Community</h4><p>Direct with me, no intermediaries: my market analysis, live sessions and discussion, in English.</p><span class="go">Join the waitlist &rarr;</span></a>
+</div>
   </div>
 </section>
 
 <!-- ============ HORAIZON ============ -->
 <section class="blk" id="horaizon">
   <div class="wrap">
-    <div class="sec-label rev"><span class="num">04</span><span class="eyebrow" style="margin:0">The tool · in development</span></div>
+    <div class="sec-label rev"><span class="num">05</span><span class="eyebrow" style="margin:0">The tool · in development</span></div>
     <div class="svc rev-cols">
       <div class="svc-media rev">
         <div class="svc-card">
@@ -348,52 +420,33 @@ of turning research, data and analysis into a practical tool for investors.</p>
 
 <svg class="div-wave wrap" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 C100,4 200,4 300,20 C400,36 500,36 600,20 C700,4 800,4 900,20 C1000,36 1100,36 1200,20" fill="none" stroke="currentColor" stroke-width="1"></path></svg>
 
-<!-- ============ ANALYSIS / VIDEO / NEWSLETTER ============ -->
-<section class="blk" id="analisi">
-  <div class="wrap">
-    <div class="sec-label rev"><span class="num">05</span><span class="eyebrow" style="margin:0">Every week, free</span></div>
-    <h2 class="rev">The Weekly Analysis.</h2>
-    <p class="lead-p rev" style="max-width:60ch;margin-bottom:2.5rem">Every week on YouTube I take a market theme and analyze it through the same process I use in my own
-trading: macroeconomic context, data, news and price structure.</p>
-    <div class="svc">
-      <div class="svc-media rev">
-        <div class="an-panel">
-          <div class="an-top">
-            <span class="t"><span class="dot"></span> Latest episode</span>
-            <span class="ep">MACRO · DATA · EQUITY ANALYSIS</span>
-          </div>
-          <div class="an-video">
-            <iframe src="https://www.youtube.com/embed/8IEGufoAN8A" title="The Weekly Analysis — Gianmarco Marzotto" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="an-bottom">
-            <span class="meta">// New episode every week</span>
-            <a class="yt-go" href="https://www.youtube.com/@GianmarcoMarzotto?sub_confirmation=1" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.4 4 12 4 12 4s-4.4 0-7.7.2c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S1 9.4 1 11.3v1.4c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.9.2 7.4.2 7.4.2s4.4 0 7.7-.2c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.4c0-1.9-.2-3.8-.2-3.8zM9.8 14.9V8.7l6.2 3.1-6.2 3.1z"/></svg>
-              Subscribe to the channel
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="svc-body rev">
-        <h3 style="font-size:1.5rem;margin-bottom:.9rem">Watch it, then go deeper.</h3>
-        <p style="color:var(--bone-dim);font-size:1rem">The video is the starting point: a direct way to see how I think about the markets and how I turn information into
-a structured analysis.
-For those who want to go deeper, every month I gather selected analysis, charts, data and insights in the newsletter.
-No noise, no filler: only what I believe is truly useful for understanding the market.</p>
-        <ul class="an-points">
-          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5" stroke="currentColor" stroke-width="1.7"/></svg>The full process: macro, data, price structure</li>
-          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5" stroke="currentColor" stroke-width="1.7"/></svg>Analysis and charts: in-depth insights and selected materials in the monthly newsletter</li>
-          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5" stroke="currentColor" stroke-width="1.7"/></svg>Newsletter subscribers will be the first to receive updates and news
-about the proprietary platform</li>
-        </ul>
-        <div class="an-actions">
-          <a href="https://marzottogianmarco.substack.com/" class="btn" target="_blank" rel="noopener">Subscribe to the newsletter
-            <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
+<!-- ============ YOUTUBE / NEWSLETTER ============ -->
+<section class="blk" id="youtube">
+<div class="wrap">
+<div class="sec-label rev"><span class="num">06</span><span class="eyebrow" style="margin:0">On YouTube · free</span></div>
+<h2 class="rev">Every week on YouTube.</h2>
+<p class="lead-p rev" style="max-width:62ch">The Weekly Analysis, market deep dives and a look at how I work: macroeconomic context, data, news and price structure. A new video every week <span class="yt-lang">(videos in Italian)</span>.</p>
+<div class="yt-grid" id="ytGrid">
+<a class="yt-card" href="https://www.youtube.com/watch?v=tVRzBIiO6bE" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/tVRzBIiO6bE/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">2 Dec 2026</span><h4>IL MIO ULTIMO VIDEO.</h4></div></a>
+<a class="yt-card" href="https://www.youtube.com/watch?v=8IEGufoAN8A" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/8IEGufoAN8A/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">30 Nov 2026</span><h4>Il timing te lo dà il calendario, non il grafico | ANALISI DELLA SETTIMANA #20</h4></div></a>
+<a class="yt-card" href="https://www.youtube.com/watch?v=6s4GnrQeZgM" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/6s4GnrQeZgM/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">27 Nov 2026</span><h4>Essere tristi non è cool, e quando lo capisci cambia tutto! | CIAO COME STAI #5</h4></div></a>
+<a class="yt-card" href="https://www.youtube.com/watch?v=sgH81fLyPpg" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/sgH81fLyPpg/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">23 Nov 2026</span><h4>Rinuncio all'ultimo punto da 8 anni | ANALISI DELLA SETTIMANA #19</h4></div></a>
+<a class="yt-card" href="https://www.youtube.com/watch?v=nLu78pEOUgE" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/nLu78pEOUgE/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">20 Nov 2026</span><h4>Si poteva tradare Anthropic dal 26 ottobre | CIÒ CHE NON TI DICONO #13</h4></div></a>
+<a class="yt-card" href="https://www.youtube.com/watch?v=Sk8bUBiS9p8" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/Sk8bUBiS9p8/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">18 Nov 2026</span><h4>30 anni, single, e una ebike. Crisi di mezza età profittevole (?) | FACCIO COSE #1</h4></div></a>
+</div>
+<div class="yt-actions rev">
+<a class="btn" href="https://www.youtube.com/@GianmarcoMarzotto?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the channel <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+<a class="btn ghost" href="https://www.youtube.com/@GianmarcoMarzotto/videos" target="_blank" rel="noopener">All videos</a>
+</div>
+<div class="nl-strip rev">
+<div>
+<span class="eyebrow" style="margin-bottom:.8rem">Monthly newsletter</span>
+<h3>Watch it, then go deeper.</h3>
+<p>Every month I gather selected analysis, charts, data and insights in the newsletter. No noise, no filler: only what I believe is truly useful for understanding the market. Subscribers are also the first to hear about Horaizon.</p>
+</div>
+<a href="https://marzottogianmarco.substack.com/" class="btn" target="_blank" rel="noopener">Subscribe <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+</div>
+</div>
 </section>
 
 
@@ -401,7 +454,7 @@ about the proprietary platform</li>
 <!-- NOTE FOR GIANMARCO: insert your clients' real feedback. -->
 <section class="blk multiverso">
   <div class="wrap">
-    <div class="sec-label rev"><span class="num">06</span><span class="eyebrow" style="margin:0">What people say</span></div>
+    <div class="sec-label rev"><span class="num">07</span><span class="eyebrow" style="margin:0">What people say</span></div>
     <h2 class="rev">In the words of those who have worked with me.</h2>
     <div class="quotes">
       <div class="quote rev"><div class="qmark">“</div><p>Let me start by saying it's truly one of a kind.
@@ -427,8 +480,7 @@ I just want to tell all of you: if you have the chance to do this program, do it
     <div class="inner rev">
       <span class="eyebrow">The next step</span>
       <h2>If you're looking for promises, the market is full of them.<br>If you're looking for a method, you're in the right place.</h2>
-     <p class="lead"> You can start with the Weekly Analysis on <a href="https://www.youtube.com/@GianmarcoMarzotto" target="_blank" rel="noopener">YouTube</a>: every week a new
-market theme, analyzed through macroeconomics, data, news and price structure.
+     <p class="lead"> You can start on <a href="https://www.youtube.com/@GianmarcoMarzotto" target="_blank" rel="noopener">YouTube</a>: every week a new market theme, analyzed through macroeconomics, data, news and price structure. For a complete foundation, there's <a href="#book">my book</a>, in Italian and English.
 If you want to go beyond the video, subscribe to the <a href="https://marzottogianmarco.substack.com/" target="_blank" rel="noopener">monthly Newsletter</a>: a more complete deep dive, with analysis, charts and
 selected content, straight to your inbox.
 And if you want to work on the way you trade, you can apply for 1:1 coaching. I work with only a few people at a time and
@@ -459,9 +511,10 @@ personally follow every program.</p>
       </div>
       <div class="col">
         <a href="#coaching">1:1 Coaching</a>
-        <a href="#multiverso">Trading Multiverse</a>
+        <a href="#multiverso">Community</a>
         <a href="#horaizon">Horaizon</a>
-        <a href="#analisi">The Weekly Analysis</a>
+        <a href="#book">The Book</a>
+<a href="#youtube">YouTube</a>
       </div>
     </div>
     <p class="foot-legal">© 2026 EVOFIN GROWTH PARTNERS L.L.C.-FZ — Dubai, UAE · TRN: 104418901500001<br>
@@ -487,4 +540,25 @@ personally follow every program.</p>
 </script>
 
 
+<script>
+(function(){
+var grid=document.getElementById('ytGrid'); if(!grid||!window.fetch) return;
+function el(tag,cls,txt){var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e;}
+function fmt(d){try{return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(x){return d;}}
+function render(data){
+  if(!data||!data.videos||!data.videos.length) return;
+  grid.innerHTML='';
+  data.videos.slice(0,6).forEach(function(v){
+    var a=el('a','yt-card'); a.href=v.url; a.target='_blank'; a.rel='noopener';
+    var th=el('div','yt-thumb'); var img=document.createElement('img'); img.src=v.thumb; img.alt=''; img.loading='lazy'; th.appendChild(img); th.appendChild(el('span','yt-play')); a.appendChild(th);
+    var m=el('div','yt-meta'); m.appendChild(el('span','yt-date',fmt(v.published))); m.appendChild(el('h4',null,v.title)); a.appendChild(m);
+    grid.appendChild(a);
+  });
+}
+fetch('https://raw.githubusercontent.com/marzottogianmarco/homepage/main/videos.json',{cache:'no-cache'})
+  .then(function(r){if(!r.ok) throw 0; return r.json();})
+  .catch(function(){return fetch('videos.json').then(function(r){return r.json();});})
+  .then(render).catch(function(){});
+})();
+</script>
 </body></html>
