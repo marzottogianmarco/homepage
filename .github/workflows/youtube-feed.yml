@@ -1,0 +1,56 @@
+name: Update YouTube feed
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest long-form videos
+        run: |
+          python3 - <<'PY'
+          import json, sys, urllib.request
+          import xml.etree.ElementTree as ET
+          CH = "UCWCl-B14vwy9U3C1ELp_rgg"
+          URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CH
+          NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+          try:
+              req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
+              root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+          except Exception as e:
+              print("Feed not reachable, keeping current file:", e)
+              sys.exit(0)
+          videos = []
+          for e in root.findall("a:entry", NS):
+              link = e.find("a:link", NS).get("href")
+              if "/shorts/" in link:
+                  continue
+              vid = e.find("yt:videoId", NS).text
+              videos.append({
+                  "id": vid,
+                  "title": e.find("a:title", NS).text,
+                  "published": e.find("a:published", NS).text[:10],
+                  "url": "https://www.youtube.com/watch?v=" + vid,
+                  "thumb": "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg",
+              })
+              if len(videos) == 6:
+                  break
+          if videos:
+              with open("videos.json", "w", encoding="utf-8") as f:
+                  json.dump({"videos": videos}, f, ensure_ascii=False, indent=1)
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add videos.json
+          git diff --cached --quiet || (git commit -m "Update YouTube videos" && git push)
