@@ -55,7 +55,7 @@ jobs:
                   "title": e.find("a:title", NS).text,
                   "published": e.find("a:published", NS).text[:10],
                   "url": "https://www.youtube.com/watch?v=" + vid,
-                  "thumb": "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg",
+                  "thumb": "https://i.ytimg.com/vi/" + vid + "/maxresdefault.jpg",
                   "desc": short_desc(d.text if d is not None else ""),
               })
               if len(videos) == 6:
