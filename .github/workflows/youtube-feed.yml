@@ -21,7 +21,22 @@ jobs:
           import xml.etree.ElementTree as ET
           CH = "UCWCl-B14vwy9U3C1ELp_rgg"
           URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CH
-          NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+          NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+
+          def short_desc(txt, limit=230):
+              lines = []
+              for line in (txt or "").splitlines():
+                  s = line.strip()
+                  if not s:
+                      continue
+                  if "http" in s or s.startswith("#"):
+                      break
+                  lines.append(s)
+              text = " ".join(lines)
+              if len(text) > limit:
+                  text = text[:limit].rsplit(" ", 1)[0].rstrip(",.;:-") + "…"
+              return text
+
           try:
               req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
               root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
@@ -34,12 +49,14 @@ jobs:
               if "/shorts/" in link:
                   continue
               vid = e.find("yt:videoId", NS).text
+              d = e.find("media:group/media:description", NS)
               videos.append({
                   "id": vid,
                   "title": e.find("a:title", NS).text,
                   "published": e.find("a:published", NS).text[:10],
                   "url": "https://www.youtube.com/watch?v=" + vid,
                   "thumb": "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg",
+                  "desc": short_desc(d.text if d is not None else ""),
               })
               if len(videos) == 6:
                   break
