@@ -187,6 +187,7 @@
 .yt-meta h4{font-family:'Fraunces',serif;font-weight:420;color:var(--bone);font-size:1rem;line-height:1.3}
 .yt-card:first-child .yt-meta{padding:1.4rem 1.5rem 1.6rem}
 .yt-card:first-child .yt-meta h4{font-size:clamp(1.25rem,2vw,1.6rem)}
+.yt-desc{color:var(--bone-dim);font-size:.98rem;line-height:1.55;margin-top:.35rem;max-width:62ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .yt-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:2rem}
 .nl-strip{margin-top:3.5rem;border:1px solid var(--brass-dim);border-radius:4px;padding:clamp(1.6rem,4vw,2.4rem);background:linear-gradient(160deg,var(--ink-2),var(--ink));display:grid;grid-template-columns:1.5fr auto;gap:2rem;align-items:center}
 .nl-strip h3{font-size:clamp(1.4rem,2.2vw,1.8rem);margin-bottom:.7rem}
@@ -425,9 +426,9 @@ of turning research, data and analysis into a practical tool for investors.</p>
 <div class="wrap">
 <div class="sec-label rev"><span class="num">06</span><span class="eyebrow" style="margin:0">On YouTube · free</span></div>
 <h2 class="rev">Every week on YouTube.</h2>
-<p class="lead-p rev" style="max-width:62ch">The Weekly Analysis, market deep dives and a look at how I work: macroeconomic context, data, news and price structure. A new video every week <span class="yt-lang">(videos in Italian)</span>.</p>
+<p class="lead-p rev" style="max-width:62ch">The Weekly Analysis, market deep dives and a look at how I work: macroeconomic context, data, news and price structure. A new video every week <span class="yt-lang">(in English from January 2027)</span>.</p>
 <div class="yt-grid" id="ytGrid">
-<a class="yt-card" href="https://www.youtube.com/watch?v=tVRzBIiO6bE" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/tVRzBIiO6bE/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">2 Dec 2026</span><h4>IL MIO ULTIMO VIDEO.</h4></div></a>
+<a class="yt-card" href="https://www.youtube.com/watch?v=tVRzBIiO6bE" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/tVRzBIiO6bE/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">Latest video · 2 Dec 2026</span><h4>IL MIO ULTIMO VIDEO.</h4><p class="yt-desc">Tranquilli: non chiudo il canale. Chiudo con l'italiano. Questo è l'ultimo video interamente in lingua italiana. Da gennaio passo all'inglese, e ve lo spiego per bene. Sono due mesi che sono tornato in Italia. Ho comprato la…</p></div></a>
 <a class="yt-card" href="https://www.youtube.com/watch?v=8IEGufoAN8A" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/8IEGufoAN8A/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">30 Nov 2026</span><h4>Il timing te lo dà il calendario, non il grafico | ANALISI DELLA SETTIMANA #20</h4></div></a>
 <a class="yt-card" href="https://www.youtube.com/watch?v=6s4GnrQeZgM" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/6s4GnrQeZgM/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">27 Nov 2026</span><h4>Essere tristi non è cool, e quando lo capisci cambia tutto! | CIAO COME STAI #5</h4></div></a>
 <a class="yt-card" href="https://www.youtube.com/watch?v=sgH81fLyPpg" target="_blank" rel="noopener"><div class="yt-thumb"><img src="https://i.ytimg.com/vi/sgH81fLyPpg/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div><div class="yt-meta"><span class="yt-date">23 Nov 2026</span><h4>Rinuncio all'ultimo punto da 8 anni | ANALISI DELLA SETTIMANA #19</h4></div></a>
@@ -548,10 +549,10 @@ function fmt(d){try{return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{
 function render(data){
   if(!data||!data.videos||!data.videos.length) return;
   grid.innerHTML='';
-  data.videos.slice(0,6).forEach(function(v){
+  data.videos.slice(0,6).forEach(function(v,i){
     var a=el('a','yt-card'); a.href=v.url; a.target='_blank'; a.rel='noopener';
     var th=el('div','yt-thumb'); var img=document.createElement('img'); img.src=v.thumb; img.alt=''; img.loading='lazy'; th.appendChild(img); th.appendChild(el('span','yt-play')); a.appendChild(th);
-    var m=el('div','yt-meta'); m.appendChild(el('span','yt-date',fmt(v.published))); m.appendChild(el('h4',null,v.title)); a.appendChild(m);
+    var m=el('div','yt-meta'); var dl=fmt(v.published); if(i===0){dl='Latest video · '+dl;} m.appendChild(el('span','yt-date',dl)); m.appendChild(el('h4',null,v.title)); if(i===0 && v.desc){m.appendChild(el('p','yt-desc',v.desc));} a.appendChild(m);
     grid.appendChild(a);
   });
 }
