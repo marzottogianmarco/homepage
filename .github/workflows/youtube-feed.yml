@@ -5,8 +5,14 @@ on:
     - cron: '41 * * * *'
   workflow_dispatch:
 
+# Un solo giro alla volta: i giri in attesa in più vengono scartati
+concurrency:
+  group: youtube-feed
+  cancel-in-progress: false
+
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -71,3 +77,17 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add videos.json
           git diff --cached --quiet || (git commit -m "Update YouTube videos" && git push)
+
+  # Catena ogni ~15 minuti: l'ambiente "youtube-timer" ha un timer d'attesa
+  # di 14 minuti (non occupa runner), poi questo job riavvia il workflow.
+  # L'orario sopra resta come riserva se la catena si interrompe.
+  next:
+    needs: update
+    if: always()
+    runs-on: ubuntu-latest
+    environment: youtube-timer
+    steps:
+      - name: Start next check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run youtube-feed.yml -R "${{ github.repository }}" --ref main
