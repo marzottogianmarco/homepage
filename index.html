@@ -649,7 +649,7 @@ function fitDesc(){
 }
 window.addEventListener('resize',fitDesc);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitDesc);
-fetch('https://raw.githubusercontent.com/marzottogianmarco/homepage/main/videos.json',{cache:'no-cache'})
+fetch('https://raw.githubusercontent.com/marzottogianmarco/marzottogianmarco.github.io/main/videos.json',{cache:'no-cache'})
   .then(function(r){if(!r.ok) throw 0; return r.json();})
   .catch(function(){return fetch('videos.json').then(function(r){return r.json();});})
   .then(render).catch(function(){});
